@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #faf8f2; color: #2f3028; font-family: Arial, Helvetica, sans-serif; }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; letter-spacing: -0.025em; }
+button, a, input, select, textarea { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+input, select, textarea { border-color: #e2d7c1 !important; background: #fffefb !important; }
+input:focus, select:focus, textarea:focus { border-color: #5d6334 !important; box-shadow: 0 0 0 3px rgba(93, 99, 52, .12); outline: none; }
+table tbody tr:hover { background: #faf8f2; }
+table th { font-size: .72rem; font-weight: 600; letter-spacing: .035em; }
+
+@layer components {
+  .page-card { @apply rounded-2xl border border-rice-100 bg-white shadow-[0_2px_12px_rgba(62,55,38,0.045)]; }
+  .soft-card { @apply rounded-2xl border border-rice-100 bg-[#fffefb] shadow-[0_2px_12px_rgba(62,55,38,0.04)]; }
+  .section-kicker { @apply text-[11px] font-bold uppercase tracking-[0.16em] text-rice-600; }
+  .olive-button { @apply inline-flex items-center justify-center rounded-xl bg-rice-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-rice-700 disabled:opacity-60; }
+  .cream-button { @apply inline-flex items-center justify-center rounded-xl border border-rice-200 bg-rice-50 px-4 py-2.5 text-sm font-semibold text-rice-700 hover:bg-rice-100; }
+  .status-olive { @apply inline-flex rounded-full bg-rice-100 px-2.5 py-1 text-xs font-semibold text-rice-700; }
+  .status-neutral { @apply inline-flex rounded-full bg-[#f4f0e7] px-2.5 py-1 text-xs font-semibold text-[#706d60]; }
+}

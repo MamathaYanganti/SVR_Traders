@@ -1,0 +1,4 @@
+"use client";
+import { useActionState } from "react";
+import type { ProductFormState } from "@/app/products/actions";
+export function TodayPriceForm({ action }: { action: (state: ProductFormState, formData: FormData) => Promise<ProductFormState> }) { const [state, formAction, pending] = useActionState(action, {}); return <form action={formAction} className="space-y-4"><label className="block text-sm font-medium">Today&apos;s price<input className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2.5" min="0" name="today_price" required step="0.01" type="number" /></label>{state.error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{state.error}</p>}<button className="rounded-lg bg-rice-600 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60" disabled={pending}>{pending ? "Saving…" : "Save today’s price"}</button></form>; }

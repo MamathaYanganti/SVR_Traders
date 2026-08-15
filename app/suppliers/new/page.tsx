@@ -1,0 +1,2 @@
+import Link from "next/link"; import { createSupplier } from "@/app/suppliers/actions"; import { AppShell } from "@/components/app-shell"; import { SupplierForm } from "@/components/supplier-form";
+export default function NewSupplierPage() { return <AppShell><Link className="text-sm text-rice-600" href="/suppliers">← Suppliers & Mills</Link><h1 className="mt-4 text-3xl font-bold">Add supplier</h1><section className="mt-6 max-w-2xl rounded-xl border border-rice-100 bg-white p-6"><SupplierForm action={createSupplier} /></section></AppShell>; }

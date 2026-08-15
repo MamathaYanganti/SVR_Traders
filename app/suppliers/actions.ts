@@ -1,0 +1,7 @@
+"use server";
+import { revalidatePath } from "next/cache"; import { redirect } from "next/navigation"; import { createClient } from "@/lib/supabase/server";
+export type SupplierState = { error?: string };
+const text = (data: FormData, key: string) => { const value = data.get(key); return typeof value === "string" ? value.trim() : ""; };
+const input = (data: FormData) => { const name = text(data, "name"); return name ? { name, phone: text(data, "phone") || null, address: text(data, "address") || null, notes: text(data, "notes") || null } : null; };
+export async function createSupplier(_: SupplierState, formData: FormData): Promise<SupplierState> { const values = input(formData); if (!values) return { error: "Supplier name is required." }; const supabase = await createClient(); const { error } = await supabase.from("suppliers").insert(values); if (error) return { error: "Unable to add this supplier. Please try again." }; revalidatePath("/suppliers"); redirect("/suppliers?success=created"); }
+export async function updateSupplier(id: string, _: SupplierState, formData: FormData): Promise<SupplierState> { const values = input(formData); if (!values) return { error: "Supplier name is required." }; const supabase = await createClient(); const { error } = await supabase.from("suppliers").update(values).eq("id", id); if (error) return { error: "Unable to update this supplier. Please try again." }; revalidatePath("/suppliers"); revalidatePath(`/suppliers/${id}`); redirect(`/suppliers/${id}?success=updated`); }
