@@ -4,3 +4,4 @@ node_modules
 .env*.local
 !.env.example
 *.tsbuildinfo
+SVR_Traders_duplicate_backup/
